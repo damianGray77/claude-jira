@@ -11,6 +11,12 @@
 
 Set-StrictMode -Version 2
 
+# Atlassian and Tempo accept only TLS 1.2+. Windows PowerShell 5.1 on an older or unpatched .NET
+# Framework can still default to TLS 1.0, which fails every call with "could not create SSL/TLS
+# secure channel". Runs on import, so every script that loads this module gets it. -bor ADDS
+# TLS 1.2 rather than replacing the list, so a machine that already allows TLS 1.3 keeps it.
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
 $script:CredentialFile = Join-Path $PSScriptRoot 'credentials.psd1'
 # A credentials.path file (written by install.ps1 -CredentialsFrom) names a credentials file kept
 # elsewhere, so a machine that already has one doesn't end up with a second copy of the tokens.

@@ -1,0 +1,4 @@
+# Live API tokens -- never commit
+credentials.psd1
+*.credentials.psd1
+credentials.path
